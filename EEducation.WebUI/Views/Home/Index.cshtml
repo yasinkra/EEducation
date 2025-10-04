@@ -1,0 +1,26 @@
+﻿@model IEnumerable<EEducation.Model.Entities.Category>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>EEducation Anasayfası</h1>
+
+<br />
+
+<div class="container mt-5">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.CategoryName</h5>
+                        <p class="card-text">@item.CategoryDescription</p>
+                        <a asp-controller="Category" asp-action="Products" asp-route-id="@item.ID" class="btn btn-primary">Ürünleri Gör</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
